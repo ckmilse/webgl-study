@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600&display=swap');
+/* 全屏画布：禁止页面滚动，WebGL canvas 始终占满视口。 */
+* { box-sizing: border-box; }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#080b09; color:#e8eee9; font-family:Manrope,sans-serif; }
+canvas { display:block; width:100%; height:100%; }
+/* HTML 信息层悬浮在 WebGL 画布之上，pointer-events:none 避免阻挡轨道控制。 */
+aside { position:fixed; left:clamp(24px,6vw,80px); top:50%; transform:translateY(-50%); pointer-events:none; }
+aside span { color:#64ef98; font:12px DM Mono; letter-spacing:.16em; }
+h1 { margin:14px 0 10px; font-size:clamp(38px,6vw,72px); letter-spacing:-.055em; }
+p { color:#758078; font:12px DM Mono; }
+/* 小屏把标题移到底部，给立方体主体留出空间。 */
+@media (max-width:600px) { aside { top:auto; bottom:40px; transform:none; } }

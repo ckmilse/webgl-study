@@ -1,0 +1,28 @@
+{
+  "name": "@webgl-study/medical-imaging-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@cornerstonejs/core": "5.24.0",
+    "@cornerstonejs/dicom-image-loader": "5.24.0",
+    "@cornerstonejs/tools": "5.24.0",
+    "dicom-parser": "1.8.21",
+    "events": "3.3.0",
+    "react": "19.2.1",
+    "react-dom": "19.2.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.7.3",
+    "vite": "6.4.6"
+  }
+}

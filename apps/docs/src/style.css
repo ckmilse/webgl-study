@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap');
+
+/* 全站色彩、字体与基础重置。 */
+:root { color: #e9eee9; background: #0a0d0b; font-family: Manrope, sans-serif; font-synthesis: none; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(circle at 75% 12%, #193b2b 0, transparent 25%), #0a0d0b; }
+a { color: inherit; text-decoration: none; }
+.nav { height: 72px; max-width: 1180px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #273029; }
+.brand { font: 500 16px DM Mono; letter-spacing: .08em; }.brand span,.eyebrow,.section-head span,.start>div>span { color: #68ed9b; }
+.nav nav { display: flex; gap: 32px; font-size: 13px; color: #9ba69e; }
+.hero { min-height: 590px; max-width: 1180px; padding: 110px 24px 70px; margin: auto; position: relative; overflow: hidden; }
+.eyebrow,.section-head span,.start>div>span { font: 500 12px DM Mono; letter-spacing: .18em; }
+h1 { font-size: clamp(48px, 7vw, 88px); line-height: .98; letter-spacing: -.055em; margin: 24px 0; max-width: 850px; }
+h1 em { color: #68ed9b; font-style: normal; }
+.hero>p { color: #9ba69e; max-width: 590px; line-height: 1.8; font-size: 16px; }
+.actions { display: flex; gap: 22px; align-items: center; margin-top: 34px; font-size: 14px; }.primary { background: #68ed9b; color: #07130b; padding: 14px 20px; font-weight: 700; }
+/* Hero 右侧的纯 CSS 轨道装饰，不占用 WebGL 资源。 */
+.orb { position: absolute; width: 310px; height: 310px; right: 10px; top: 190px; border: 1px solid #33563f; border-radius: 50%; animation: spin 12s linear infinite; }
+.orb:before,.orb:after,.orb div { content: ''; position: absolute; inset: 38px; border: 1px solid #68ed9b55; transform: rotate(55deg); border-radius: 45% 55%; }.orb:after { transform: rotate(-55deg); }.orb div { inset: 100px; background: #68ed9b; box-shadow: 0 0 60px #68ed9b; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.concepts { border-block: 1px solid #273029; display: flex; justify-content: center; align-items: center; gap: 34px; padding: 30px 24px; background: #0e1210; }.concepts div { display: grid; gap: 5px; }.concepts strong { font: 500 13px DM Mono; color: #d8e3da; }.concepts span { font-size: 11px; color: #69736b; }.concepts b { color: #385541; }
+.roadmap { max-width: 1180px; margin: auto; padding: 110px 24px; }.section-head h2,.start h2 { font-size: 38px; letter-spacing: -.04em; margin: 12px 0 42px; }.grid { display: grid; grid-template-columns: repeat(3,1fr); border-left: 1px solid #273029; border-top: 1px solid #273029; }.grid article { min-height: 260px; padding: 28px; border-right: 1px solid #273029; border-bottom: 1px solid #273029; transition: background .2s; }.grid article:hover { background: #111a14; }.grid article>span { font: 12px DM Mono; color: #68ed9b; }.grid h3 { font-size: 21px; margin: 42px 0 12px; }.grid p,.start p { color: #89948c; font-size: 13px; line-height: 1.7; }.grid a { display: inline-block; color: #68ed9b; font: 12px DM Mono; margin-top: 18px; }
+.start { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1180px; margin: 0 auto 100px; padding: 70px; background: #111713; border: 1px solid #2d3a30; }.start h2 { margin-bottom: 18px; }.start pre { margin: 0; padding: 28px; background: #090c0a; border: 1px solid #263229; overflow: auto; color: #d8e3da; font: 13px/1.8 DM Mono; }.start i { color: #59655c; font-style: normal; }
+footer { max-width: 1180px; margin: auto; padding: 30px 24px 50px; border-top: 1px solid #273029; font: 12px DM Mono; color: #68ed9b; }footer span { float: right; color: #59655c; }
+/* 手机端把多列布局折叠为单列，并隐藏次要导航。 */
+@media (max-width: 760px) { .nav nav { display:none; }.hero { padding-top: 80px; min-height: 630px; }.orb { opacity: .35; right: -150px; top: 260px; }.concepts { align-items: flex-start; overflow-x: auto; justify-content: flex-start; }.concepts b { display:none; }.grid { grid-template-columns: 1fr; }.start { margin: 0 16px 70px; padding: 34px 24px; grid-template-columns: 1fr; gap: 30px; }footer span { float:none; display:block; margin-top:12px; } }

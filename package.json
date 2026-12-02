@@ -1,0 +1,13 @@
+{
+  "name": "webgl-study",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.4.1",
+  "scripts": {
+    "dev": "pnpm --filter @webgl-study/docs dev",
+    "dev:demo": "pnpm --filter @webgl-study/three-basic dev",
+    "dev:medical": "pnpm --filter @webgl-study/medical-imaging-lab dev",
+    "build": "pnpm -r build",
+    "preview": "pnpm --filter @webgl-study/docs preview"
+  }
+}

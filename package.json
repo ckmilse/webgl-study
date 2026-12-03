@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "pnpm --filter @webgl-study/docs dev",
     "dev:demo": "pnpm --filter @webgl-study/three-basic dev",
+    "dev:street": "pnpm --filter @webgl-study/street-map dev",
     "dev:medical": "pnpm --filter @webgl-study/medical-imaging-lab dev",
+    "dev:graphics": "pnpm --filter @webgl-study/graphics-lab dev",
     "build": "pnpm -r build",
     "preview": "pnpm --filter @webgl-study/docs preview"
   }

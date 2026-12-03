@@ -17,10 +17,24 @@ pnpm dev
 pnpm dev:demo
 ```
 
+启动街道地图方案对比：
+
+```bash
+pnpm dev:street
+```
+
+该示例包含程序化道路、GeoJSON 道路，以及 MapLibre + Three.js/地图底图三种方案。
+
 启动医学影像实验台：
 
 ```bash
 pnpm dev:medical
+```
+
+启动 WebGL / WebGPU 图形学实验室（当前阶段 Demo 01–04）：
+
+```bash
+pnpm dev:graphics
 ```
 
 构建全部项目：

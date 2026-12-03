@@ -1,0 +1,21 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700&display=swap');
+
+:root { color: #eaf2ed; background: #09100d; font-family: Manrope, sans-serif; }
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; min-height: 100%; }
+body { overflow: hidden; background: #09100d; }
+.shell { height: 100vh; display: grid; grid-template-columns: 330px 1fr; }
+.panel { z-index: 3; padding: 32px; background: #101813; border-right: 1px solid #26372b; }
+.eyebrow, .meta { color: #74e9a0; font: 11px 'DM Mono', monospace; letter-spacing: .14em; }
+h1 { margin: 14px 0 12px; font-size: 36px; line-height: .98; letter-spacing: -.06em; }
+.intro { color: #9aa89f; font-size: 13px; line-height: 1.65; }
+.tabs { display: grid; gap: 8px; margin: 28px 0; }
+button { border: 1px solid #304638; border-radius: 7px; padding: 12px 13px; color: #b4c3b9; background: #16221a; text-align: left; cursor: pointer; font: 13px Manrope, sans-serif; }
+button:hover, button.active { color: #09100d; background: #74e9a0; border-color: #74e9a0; }
+.note { margin-top: 26px; padding-top: 18px; border-top: 1px solid #26372b; color: #819086; font: 11px/1.7 'DM Mono', monospace; }
+.stage { position: relative; min-width: 0; }
+.stage canvas, #map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.badge { position: absolute; z-index: 2; right: 24px; top: 24px; padding: 9px 12px; color: #d3e2d7; background: #101813dd; border: 1px solid #304638; border-radius: 999px; font: 11px 'DM Mono', monospace; }
+.hidden { display: none; }
+@media (max-width: 720px) { .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .panel { padding: 20px; } .tabs { display: flex; margin: 16px 0 0; } button { flex: 1; } .intro, .note { display: none; } h1 { margin: 8px 0; font-size: 28px; } }

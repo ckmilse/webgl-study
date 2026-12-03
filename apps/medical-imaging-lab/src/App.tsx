@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Types } from '@cornerstonejs/core'
 import { ImagingViewport } from './components/ImagingViewport'
 import { MprViewport } from './components/MprViewport'
@@ -30,6 +30,12 @@ export function App() {
   const [error, setError] = useState<string>()
   const [stackViewport, setStackViewport] = useState<Types.IStackViewport>()
   const inputRef = useRef<HTMLInputElement>(null)
+  // 保持回调引用稳定，避免 ImagingViewport 因父组件状态更新而反复销毁重建。
+  const handleViewportReady = useCallback((viewport?: Types.IStackViewport) => setStackViewport(viewport), [])
+  const handleViewportError = useCallback((message: string) => {
+    setError(message)
+    setStatus('二维视口渲染失败')
+  }, [])
 
   /** 完成本地 Header 解析、空间排序、Worker 像素解码和 Volume 构建。 */
   async function importFiles(files: File[]) {
@@ -37,7 +43,17 @@ export function App() {
     try {
       const next = await loadLocalDicomSeries(files, (done, total) => setProgress(done / total * 45))
       setSeries(next)
+      setVolumeId(undefined)
+      setMetrics({})
       setWl({ width: next.metadata.windowWidth ?? 400, center: next.metadata.windowCenter ?? 40 })
+
+      // 单张文件足以完成二维 DICOM 实验；MPR 和体渲染才要求多切片 Volume。
+      if (next.imageIds.length === 1) {
+        setProgress(100)
+        setStatus('已加载单张 DICOM · MPR/三维体渲染需要导入完整序列')
+        return
+      }
+
       setStatus(`解码 ${next.imageIds.length} 个切片并构建 Volume…`); setProgress(50)
       // 第一阶段的 MPR 与体渲染共享这一份缓存 Volume。
       const built = await createVolume(next.imageIds)
@@ -72,7 +88,7 @@ export function App() {
         <div className="stage-toolbar"><div><b>{modes.find((item) => item.id === mode)?.title}</b><span>{mode === 'stack' ? '左键窗宽窗位 · 中键平移 · 右键缩放 · 滚轮切片' : mode === 'mpr' ? '左键十字定位 · 滚轮切片 · 患者坐标联动' : '左键旋转 · 中键平移 · 右键缩放'}</span></div><button onClick={resetView}>↺ 重置视图</button></div>
         <div className="stage-body">
           {!series && <div className="empty-state"><div className="scan-icon"><i /><i /><i /></div><h2>导入真实 DICOM 序列</h2><p>请选择同一 CT Series 的多个切片。系统将读取空间方向与位置，排序后在本地完成 Worker 解码和 GPU 渲染。</p><button onClick={() => inputRef.current?.click()}>选择本地文件</button><small>隐私：文件不会离开此浏览器</small></div>}
-          {series && mode === 'stack' && <ImagingViewport imageIds={series.imageIds} wl={wl} onReady={setStackViewport} />}
+          {series && mode === 'stack' && <ImagingViewport imageIds={series.imageIds} wl={wl} onReady={handleViewportReady} onError={handleViewportError} />}
           {volumeId && mode === 'mpr' && <MprViewport volumeId={volumeId} />}
           {volumeId && mode === 'volume' && <VolumeViewport volumeId={volumeId} preset={preset} />}
           {error && <div className="error-banner">{error}</div>}

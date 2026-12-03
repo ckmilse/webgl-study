@@ -3,3 +3,7 @@ dist/
 .DS_Store
 *.local
 
+# Local licensed medical test data; never commit patient-derived DICOM binaries.
+apps/medical-imaging-lab/test-data/**/*.dcm
+apps/medical-imaging-lab/test-data/**/*.zip
+

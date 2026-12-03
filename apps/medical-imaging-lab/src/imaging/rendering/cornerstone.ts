@@ -1,6 +1,7 @@
 import {
   RenderingEngine,
   Enums as CoreEnums,
+  imageLoader,
   init as initCore,
   volumeLoader,
   setVolumesForViewports,
@@ -64,7 +65,11 @@ export async function createStackViewer(element: HTMLDivElement, imageIds: strin
   const engine = new RenderingEngine(engineId)
   engine.enableElement({ viewportId, element, type: CoreEnums.ViewportType.STACK, defaultOptions: { background: [0, 0, 0] } })
   const viewport = engine.getViewport(viewportId) as Types.IStackViewport
-  await viewport.setStack(imageIds)
+  // 默认打开序列中间层：首尾切片经常只包含少量人体组织，看起来会接近全黑。
+  await viewport.setStack(imageIds, Math.floor(imageIds.length / 2))
+  // React 刚挂载容器时 Cornerstone 可能仍保留初始画布尺寸；同步布局后再适配相机。
+  engine.resize(true, true)
+  viewport.resetCamera()
   // Cornerstone 使用 VOI lower/upper；UI 使用医学领域常见的 width/center。
   viewport.setProperties({ voiRange: { lower: wl.center - wl.width / 2, upper: wl.center + wl.width / 2 } })
   viewport.render()
@@ -74,17 +79,26 @@ export async function createStackViewer(element: HTMLDivElement, imageIds: strin
 }
 
 /**
- * 从排序后的 imageIds 构造 Streaming Image Volume，并等待所有切片完成加载。
+ * 从排序后的 imageIds 构造 Image Volume。
  * Volume 的 origin、spacing、direction 来自 DICOM 元数据，而不是普通数组索引。
  */
 export async function createVolume(imageIds: string[]) {
   await initializeCornerstone()
   const started = performance.now()
   const volumeId = `cornerstoneStreamingImageVolume:local-${crypto.randomUUID()}`
-  const volume = await volumeLoader.createAndCacheVolume(volumeId, { imageIds })
-  const streaming = volume as typeof volume & { loadImages?: () => Promise<boolean> }
-  if (streaming.loadImages) await streaming.loadImages()
-  else await new Promise<void>((resolve) => volume.load(() => resolve()))
+
+  // dicom-image-loader 5.x 会在首次读取每张 dicomfile 时，才把自然化后的
+  // imagePixelModule / imagePlaneModule 元数据注册到 Cornerstone。若直接创建
+  // Volume，Core 会在这些元数据尚不存在时读取 pixelRepresentation 并报错。
+  // 这里分批预加载并缓存真实切片：既完成解码和元数据注册，也限制瞬时并发量。
+  const decodeBatchSize = 6
+  for (let start = 0; start < imageIds.length; start += decodeBatchSize) {
+    const batch = imageIds.slice(start, start + decodeBatchSize)
+    await Promise.all(batch.map((imageId) => imageLoader.loadAndCacheImage(imageId)))
+  }
+
+  // 所有切片都已在图像缓存中，直接从缓存构造共享 Volume，避免再次解码和复制。
+  const volume = await volumeLoader.createAndCacheVolumeFromImages(volumeId, imageIds)
   // GPU 数值只能按体素类型估算；浏览器没有可靠的实际显存查询 API。
   const bits = volume.dataType?.includes('16') ? 2 : volume.dataType?.includes('32') ? 4 : 1
   const metrics: VolumeMetrics = {
